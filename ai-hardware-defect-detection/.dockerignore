@@ -13,6 +13,6 @@ results/uploads
 results/logs
 dataset/images
 dataset/labels
-models/weights/*.pt
+
 *.md
 docs/
