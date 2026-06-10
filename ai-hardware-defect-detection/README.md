@@ -140,3 +140,4 @@ docker-compose --profile train run defect-detection-train
 ## License
 
 MIT License — use freely for industrial inspection projects.
+S
