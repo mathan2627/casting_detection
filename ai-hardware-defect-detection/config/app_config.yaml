@@ -1,0 +1,30 @@
+# ============================================================
+# Application / API Configuration
+# ============================================================
+
+server:
+  host: "0.0.0.0"
+  port: 8000
+  debug: false
+  reload: false
+  workers: 1
+
+api:
+  max_upload_size_mb: 100
+  allowed_image_extensions: [".jpg", ".jpeg", ".png", ".bmp", ".tiff", ".webp"]
+  allowed_video_extensions: [".mp4", ".avi", ".mov", ".mkv", ".wmv", ".flv"]
+  results_ttl_hours: 24              # Auto-clean results older than N hours
+  cors_origins: ["*"]
+
+paths:
+  upload_dir: ./results/uploads
+  predictions_dir: ./results/predictions
+  logs_dir: ./results/logs
+  models_dir: ./models/weights
+
+logging:
+  level: INFO                        # DEBUG / INFO / WARNING / ERROR
+  file: ./results/logs/app.log
+  max_bytes: 10485760                # 10 MB
+  backup_count: 5
+  format: "%(asctime)s | %(levelname)s | %(name)s | %(message)s"

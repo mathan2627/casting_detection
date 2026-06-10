@@ -1,0 +1,53 @@
+version: "3.8"
+
+services:
+  defect-detection-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: defect-detection-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./dataset:/app/dataset
+      - ./models/weights:/app/models/weights
+      - ./results:/app/results
+      - ./config:/app/config
+    environment:
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/v1/health')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # Optional: training service (run on demand)
+  defect-detection-train:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: defect-detection-train
+    volumes:
+      - ./dataset:/app/dataset
+      - ./models/weights:/app/models/weights
+      - ./results:/app/results
+      - ./config:/app/config
+    command: ["python", "scripts/train.py"]
+    profiles:
+      - train
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

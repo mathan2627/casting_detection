@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 1
+names: ['defect']
+
+roboflow:
+  workspace: computer-vision-bij2k
+  project: casting-defect-detection-s3abt
+  version: 14
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/computer-vision-bij2k/casting-defect-detection-s3abt/dataset/14

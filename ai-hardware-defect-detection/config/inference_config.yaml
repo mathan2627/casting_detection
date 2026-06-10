@@ -1,0 +1,31 @@
+# ============================================================
+# Inference Configuration
+# ============================================================
+
+model:
+  weights: ./models/weights/best.pt  # Path to trained weights
+  device: "0"                         # GPU device 0 (RTX 2050)
+
+inference:
+  confidence_threshold: 0.15         # Minimum confidence to show detection
+  iou_threshold: 0.45                # NMS IoU threshold
+  image_size: 1280                   # Increased to 1280 to prevent downscaling ultra-wide video
+  max_detections: 300                # Maximum detections per image
+  agnostic_nms: false                # Class-agnostic NMS
+  augment: false                     # Test-time augmentation
+
+output:
+  save_dir: ./results/predictions    # Results save directory
+  save_images: true                  # Save annotated images
+  save_txt: true                     # Save detection labels (.txt)
+  save_json: true                    # Save detection results (.json)
+  save_crops: false                  # Save cropped detections
+  line_thickness: 2                  # Bounding box line thickness
+  font_size: 0.5                     # Label font size
+  show_labels: true
+  show_conf: true
+  show_boxes: true
+
+video:
+  fps_override: 0                    # 0 = use source FPS
+  frame_skip: 0                      # Skip N frames between detections (0 = no skip)

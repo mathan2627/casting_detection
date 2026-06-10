@@ -1,0 +1,49 @@
+# ============================================================
+# Training Configuration — Fine-tune run from best.pt
+# ============================================================
+
+model:
+  architecture: "models/weights/best.pt"   # fine-tune from previous best
+  pretrained: false
+  resume: false
+  resume_checkpoint: ""
+
+training:
+  epochs: 80                         # another 80 epochs on top of previous best
+  batch_size: 8
+  image_size: 640
+  workers: 0
+  device: "0"                        # RTX 2050
+  patience: 30
+  lr0: 0.001                         # lower LR for fine-tuning
+  lrf: 0.01
+  momentum: 0.937
+  weight_decay: 0.0005
+  warmup_epochs: 1.0
+  warmup_momentum: 0.8
+  warmup_bias_lr: 0.01
+
+augmentation:
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 10.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+  mosaic: 0.0                        # disabled to avoid RAM OOM
+  mixup: 0.0
+  copy_paste: 0.0
+
+output:
+  project: ./results/training_runs
+  name: defect_detection_ft          # new run name so previous run is preserved
+  save_period: 10
+  plots: true
+  verbose: true
+
+dataset:
+  yaml: ./dataset/data.yaml

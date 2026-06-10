@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Hardware Defect Detection</title>
+    <link rel="stylesheet" href="/static/css/style.css?v=3">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-icon">&#9881;</div>
+                <div>
+                    <h1>CastingDetect</h1>
+                    <span class="subtitle"></span>
+                </div>
+            </div>
+            <nav class="nav">
+                <button class="nav-btn active" data-tab="detect">
+                    <span class="nav-icon">&#128269;</span> Detection
+                </button>
+
+                <button class="nav-btn" data-tab="stats">
+                    <span class="nav-icon">&#128200;</span> Model Stats
+                </button>
+
+            </nav>
+
+        </aside>
+
+        <main class="content">
+            <header class="header">
+                <h2 id="page-title">Casting Detection</h2>
+
+            </header>
+
+            <!-- Detection Tab -->
+            <section id="tab-detect" class="tab-panel active">
+                <div class="upload-grid">
+                    <div class="card upload-card">
+                        <h3>Upload Image</h3>
+                        <p class="card-desc">Detect cracks, scratches, dents, and surface defects in hardware images.</p>
+                        <div class="drop-zone" id="image-drop-zone">
+                            <input type="file" id="image-input" accept=".jpg,.jpeg,.png,.bmp,.tiff,.webp" multiple hidden>
+                            <div class="drop-content">
+                                <span class="drop-icon">&#128444;</span>
+                                <p>Drag & drop image(s) or <button class="link-btn" onclick="document.getElementById('image-input').click()">browse</button></p>
+                                <span class="drop-hint">JPG, PNG, BMP, TIFF, WebP — single or multiple</span>
+                            </div>
+                        </div>
+                        <div id="image-previews" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;"></div>
+                        <button class="btn btn-primary" id="btn-detect-image" disabled>Run Detection</button>
+                    </div>
+
+                    <div class="card upload-card">
+                        <h3>Upload Video</h3>
+                        <p class="card-desc">Process manufacturing inspection videos frame-by-frame.</p>
+                        <div class="drop-zone" id="video-drop-zone">
+                            <input type="file" id="video-input" accept=".mp4,.avi,.mov,.mkv,.wmv,.flv" hidden>
+                            <div class="drop-content">
+                                <span class="drop-icon">&#127916;</span>
+                                <p>Drag & drop video or <button class="link-btn" onclick="document.getElementById('video-input').click()">browse</button></p>
+                                <span class="drop-hint">MP4, AVI, MOV, MKV</span>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" id="btn-detect-video" disabled>Run Detection</button>
+                    </div>
+                </div>
+
+                <div id="detection-loading" class="loading hidden">
+                    <div class="spinner"></div>
+                    <p>Running defect detection...</p>
+                </div>
+
+                <div id="detection-result" class="result-panel hidden">
+                    <div class="result-header">
+                        <h3>Detection Results</h3>
+                        <div id="result-summary" class="result-summary"></div>
+                    </div>
+                    <div class="result-body" id="single-result-body">
+                        <div class="result-image-container">
+                            <img id="result-image" alt="Detection result">
+                        </div>
+                        <div class="result-details">
+                            <h4>Defect Counts</h4>
+                            <div id="defect-counts" class="counts-grid"></div>
+                            <h4>Detections</h4>
+                            <div id="detections-table" class="table-wrap"></div>
+                            <div id="download-links" class="download-links"></div>
+                        </div>
+                    </div>
+                    <div id="batch-results-container" class="batch-results hidden" style="margin-top: 20px; display: flex; flex-direction: column; gap: 20px;"></div>
+                </div>
+            </section>
+
+            <!-- Results Tab -->
+            <section id="tab-results" class="tab-panel">
+                <div class="card">
+                    <h3>Recent Sessions</h3>
+                    <p class="card-desc">Enter a session ID from a previous detection to view and download results.</p>
+                    <div class="session-lookup">
+                        <input type="text" id="session-id-input" placeholder="e.g. 20250608_143022_a1b2c3d4">
+                        <button class="btn btn-secondary" id="btn-lookup-session">Lookup</button>
+                    </div>
+                    <div id="session-files" class="session-files"></div>
+                </div>
+            </section>
+
+            <!-- Stats Tab -->
+            <section id="tab-stats" class="tab-panel">
+                <div class="stats-grid">
+                    <div class="card stat-card">
+                        <h4>Model Information</h4>
+                        <div id="model-info" class="info-list"></div>
+                    </div>
+                    <div class="card stat-card">
+                        <h4>Best Training Metrics</h4>
+                        <div id="best-metrics" class="metrics-grid"></div>
+                    </div>
+                    <div class="card stat-card">
+                        <h4>Final Training Metrics</h4>
+                        <div id="final-metrics" class="metrics-grid"></div>
+                    </div>
+                </div>
+                <div class="card">
+                    <h3>Training Plots</h3>
+                    <div id="training-plots" class="plots-grid"></div>
+                </div>
+                <div class="card">
+                    <h3>Training History</h3>
+                    <div id="training-history" class="table-wrap"></div>
+                </div>
+            </section>
+
+            <!-- Webcam Tab -->
+            <section id="tab-webcam" class="tab-panel">
+                <div class="card">
+                    <h3>Real-Time Defect Detection</h3>
+                    <p class="card-desc">Live webcam stream with bounding boxes and defect counts.</p>
+                    <div class="webcam-container">
+                        <img id="webcam-stream" src="" alt="Webcam stream">
+                        <div id="webcam-placeholder" class="webcam-placeholder">
+                            <span>&#127909;</span>
+                            <p>Click Start to begin live detection</p>
+                        </div>
+                    </div>
+                    <div class="webcam-controls">
+                        <button class="btn btn-primary" id="btn-start-webcam">Start Webcam</button>
+                        <button class="btn btn-secondary" id="btn-stop-webcam" disabled>Stop</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="/static/js/app.js?v=3"></script>
+</body>
+<script>
+if(sessionStorage.getItem('dd_auth') !== 'true'){
+    window.location.href = '/login';
+}
+</script>
+</html>
