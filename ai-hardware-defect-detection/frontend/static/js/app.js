@@ -330,11 +330,13 @@ function renderDetectionsTable(detections) {
         container.innerHTML = '<p style="color:var(--text-muted);padding:12px;">No detections.</p>';
         return;
     }
-    let html = '<table><thead><tr><th>Class</th><th>Confidence</th><th>Bounding Box</th></tr></thead><tbody>';
+
+    let html = '<table><thead><tr><th>Defects</th><th>Confidence</th></tr></thead><tbody>';
+
     detections.forEach(d => {
-        const b = d.bbox;
-        html += '<tr><td>' + d.class_name + '</td><td>' + (d.confidence * 100).toFixed(1) + '%</td><td>[' + b.x1 + ', ' + b.y1 + ', ' + b.x2 + ', ' + b.y2 + ']</td></tr>';
+        html += '<tr><td>' + d.class_name + '</td><td>' + (d.confidence * 100).toFixed(1) + '%</td></tr>';
     });
+
     html += '</tbody></table>';
     container.innerHTML = html;
 }

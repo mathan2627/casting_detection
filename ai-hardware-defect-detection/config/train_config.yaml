@@ -1,32 +1,34 @@
 # ============================================================
-# Training Configuration — Fine-tune run from best.pt
+# Training Configuration — 7-class casting defect dataset
+# Low-RAM mode: optimised for 4-8 GB systems
 # ============================================================
 
 model:
-  architecture: "models/weights/best.pt"   # fine-tune from previous best
-  pretrained: false
+  architecture: yolo11n.pt
+  pretrained: true
   resume: false
   resume_checkpoint: ""
 
 training:
-  epochs: 80                         # another 80 epochs on top of previous best
-  batch_size: 8
+  epochs: 80
+  batch_size: 4                      # reduced from 8 — cuts peak RAM usage by ~50%
   image_size: 640
-  workers: 0
+  workers: 0                         # single-process dataloader — no subprocess RAM overhead
   device: "0"                        # RTX 2050
-  patience: 30
-  lr0: 0.001                         # lower LR for fine-tuning
+  patience: 20
+  lr0: 0.01
   lrf: 0.01
   momentum: 0.937
   weight_decay: 0.0005
-  warmup_epochs: 1.0
+  warmup_epochs: 3.0
   warmup_momentum: 0.8
-  warmup_bias_lr: 0.01
+  warmup_bias_lr: 0.1
+  cache: false                       # do NOT cache images in RAM
 
 augmentation:
-  hsv_h: 0.015
-  hsv_s: 0.7
-  hsv_v: 0.4
+  hsv_h: 0.0                         # disabled — cv2.cvtColor OOMs when RAM is exhausted
+  hsv_s: 0.0                         # disabled — same reason
+  hsv_v: 0.0                         # disabled — same reason
   degrees: 10.0
   translate: 0.1
   scale: 0.5
@@ -34,16 +36,16 @@ augmentation:
   perspective: 0.0
   flipud: 0.0
   fliplr: 0.5
-  mosaic: 0.0                        # disabled to avoid RAM OOM
+  mosaic: 0.0                        # disabled — allocates large temporary arrays
   mixup: 0.0
   copy_paste: 0.0
 
 output:
   project: ./results/training_runs
-  name: defect_detection_ft          # new run name so previous run is preserved
+  name: defect_detection_v2
   save_period: 10
   plots: true
   verbose: true
 
 dataset:
-  yaml: ./dataset/data.yaml
+  yaml: ./dataset_new/data.yaml

@@ -27,7 +27,7 @@ class DefectDetectionTrainer:
         return load_yaml(path)
 
     def _resolve_dataset_yaml(self) -> Path:
-        yaml_rel = self.config.get("dataset", {}).get("yaml", "./dataset/dataset.yaml")
+        yaml_rel = self.config.get("dataset", {}).get("yaml", "./dataset_new/data.yaml")
         path = Path(yaml_rel)
         if not path.is_absolute():
             path = PROJECT_ROOT / path
@@ -101,6 +101,7 @@ class DefectDetectionTrainer:
             "mosaic": aug_cfg.get("mosaic", 1.0),
             "mixup": aug_cfg.get("mixup", 0.1),
             "copy_paste": aug_cfg.get("copy_paste", 0.1),
+            "cache": train_cfg.get("cache", False),  # prevent image caching into RAM
         }
 
         if resume and resume_ckpt:

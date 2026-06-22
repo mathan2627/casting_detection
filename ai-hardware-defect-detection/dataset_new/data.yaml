@@ -1,0 +1,13 @@
+train: ../train/images
+val: ../valid/images
+test: ../test/images
+
+nc: 8
+names: ['casting_with_burr', 'crack', 'pit', 'polished_casting', 'scratch', 'stain', 'unpolished_casting', 'edge_damage']
+
+roboflow:
+  workspace: new-workspace-kmz9b
+  project: casting
+  version: 10
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/new-workspace-kmz9b/casting/dataset/10

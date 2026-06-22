@@ -35,12 +35,16 @@ def load_app_config() -> Dict[str, Any]:
 
 def load_dataset_config(yaml_path: str | Path | None = None) -> Dict[str, Any]:
     if yaml_path is None:
-        # Try data.yaml first (Roboflow standard), then dataset.yaml
-        for candidate in ("dataset/data.yaml", "dataset/dataset.yaml"):
+        # Priority: new dataset → old dataset fallback
+        for candidate in (
+            "dataset_new/data.yaml",
+            "dataset/data.yaml",
+            "dataset/dataset.yaml",
+        ):
             p = PROJECT_ROOT / candidate
             if p.exists():
                 return load_yaml(p)
-        yaml_path = "dataset/data.yaml"
+        yaml_path = "dataset_new/data.yaml"
     return load_yaml(yaml_path)
 
 

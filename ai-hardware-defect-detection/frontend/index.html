@@ -15,7 +15,7 @@
             <div class="logo">
                 <div class="logo-icon">&#9881;</div>
                 <div>
-                    <h1>CastingDetect</h1>
+                    <h1>CastingInspection</h1>
                     <span class="subtitle"></span>
                 </div>
             </div>
@@ -24,9 +24,7 @@
                     <span class="nav-icon">&#128269;</span> Detection
                 </button>
 
-                <button class="nav-btn" data-tab="stats">
-                    <span class="nav-icon">&#128200;</span> Model Stats
-                </button>
+
 
             </nav>
 
@@ -34,7 +32,7 @@
 
         <main class="content">
             <header class="header">
-                <h2 id="page-title">Casting Detection</h2>
+                <h2 id="page-title">Casting Inspection</h2>
 
             </header>
 
@@ -43,13 +41,13 @@
                 <div class="upload-grid">
                     <div class="card upload-card">
                         <h3>Upload Image</h3>
-                        <p class="card-desc">Detect cracks, scratches, dents, and surface defects in hardware images.</p>
+                        <p class="card-desc">casting_with_burr, crack, pit, polished_casting, scratch, stain, unpolished_casting.</p>
                         <div class="drop-zone" id="image-drop-zone">
                             <input type="file" id="image-input" accept=".jpg,.jpeg,.png,.bmp,.tiff,.webp" multiple hidden>
                             <div class="drop-content">
                                 <span class="drop-icon">&#128444;</span>
                                 <p>Drag & drop image(s) or <button class="link-btn" onclick="document.getElementById('image-input').click()">browse</button></p>
-                                <span class="drop-hint">JPG, PNG, BMP, TIFF, WebP — single or multiple</span>
+                                <span class="drop-hint">JPG</span>
                             </div>
                         </div>
                         <div id="image-previews" style="display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px;"></div>
@@ -64,7 +62,7 @@
                             <div class="drop-content">
                                 <span class="drop-icon">&#127916;</span>
                                 <p>Drag & drop video or <button class="link-btn" onclick="document.getElementById('video-input').click()">browse</button></p>
-                                <span class="drop-hint">MP4, AVI, MOV, MKV</span>
+                                <span class="drop-hint">MP4</span>
                             </div>
                         </div>
                         <button class="btn btn-primary" id="btn-detect-video" disabled>Run Detection</button>

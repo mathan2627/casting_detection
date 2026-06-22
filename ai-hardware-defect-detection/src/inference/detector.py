@@ -38,6 +38,7 @@ class DefectDetector:
         self.saver = ResultSaver(self.config)
         logger.info(f"DefectDetector loaded: {self.weights} | device={self.device}")
 
+
     def _load_config(self, path: str | Path) -> Dict[str, Any]:
         from src.utils.config_loader import load_yaml
         return load_yaml(path)
